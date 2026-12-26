@@ -223,7 +223,7 @@ footer{background:var(--navy);color:#fff;padding:28px 0 96px;font-size:14.5px}fo
     <div id="siap" hidden tabindex="-1"><h3 style="margin-top:14px">Order dah diterima 🎹</h3><p>Saya semak bayaran, kemudian ebook dihantar ke <b id="email-siap"></b> dalam masa 24 jam. Kalau tak jumpa, tengok dalam Spam atau Promotions.</p></div>
   </div></div>
   <div class="baca" id="polisi">
-    <div><h3>Ebook tak sampai atau fail tak boleh dibuka?</h3><p><a id="wasap-bantu" target="_blank" rel="noopener">WhatsApp saya</a>, saya hantar semula.</p></div>
+    <div><h3>Ebook tak sampai atau fail tak boleh dibuka?</h3><p><a data-wasap target="_blank" rel="noopener">WhatsApp saya</a>, saya hantar semula.</p></div>
     <div><h3>Perlu berlatih, ya.</h3><p>Ikut tracker 30 hari, 10 minit sehari. Hasil setiap orang berbeza.</p></div>
     <div><h3>Polisi</h3><p>Ini produk digital, jadi bayaran tak boleh dipulangkan selepas pembelian. Dengan hantar order, anda setuju dengan polisi ini.</p></div></div>
 </div></section>
@@ -235,8 +235,8 @@ footer{background:var(--navy);color:#fff;padding:28px 0 96px;font-size:14.5px}fo
 <details><summary>Kalau tak faham, boleh tanya?</summary><p>Boleh. Link group Telegram ada di muka terakhir ebook. Saya sarankan semua pembeli join.</p></details>
 <details><summary>Boleh buka di phone?</summary><p>Boleh. Fail PDF, boleh dibuka di phone, tablet dan laptop. Boleh juga diprint.</p></details>
 <details><summary>Berapa lama baru pandai?</summary><p>Bergantung pada latihan anda. Ada jadual 30 hari untuk diikut, tapi tak ada jalan pintas. Kena konsisten.</p></details>
-<details><summary>Boleh minta refund?</summary><p>Tak boleh. Ini produk digital, jadi tiada refund selepas pembelian. Kalau ebook tak sampai atau fail rosak, DM saya dan saya hantar semula.</p></details>
-<details><summary>Salah taip email, macam mana?</summary><p>DM saya di Threads, bagi nama dan email yang betul.</p></details>
+<details><summary>Boleh minta refund?</summary><p>Tak boleh. Ini produk digital, jadi tiada refund selepas pembelian. Kalau ebook tak sampai atau fail rosak, <a data-wasap target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp saya</a> dan saya hantar semula.</p></details>
+<details><summary>Salah taip email, macam mana?</summary><p><a data-wasap target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp saya</a>, bagi nama dan email yang betul.</p></details>
 </div></div></section>
 <footer><div class="w">© 2026 Amirul Asydee. Ada soalan? DM di Threads <a href="https://www.threads.com/@amirulasydee_">@amirulasydee_</a></div></footer>
 <audio id="lagu" src="bunyi/canon-chorus-2.m4a" loop preload="none"></audio>
@@ -286,7 +286,7 @@ $('borang').onsubmit=async e=>{
     // Purchase: hanya selepas server sahkan. Resit sama tak dikira dua kali; bot (medan laman terisi) tak dikira.
     let baru=!f.laman.value;try{const k='order:'+[fail.name,fail.size,fail.lastModified].join('|');if(localStorage[k])baru=false;localStorage[k]=1}catch{}
     if(baru){jejakCheckout();jejak('Purchase')}  // setiap resit baru mesti ada checkout dan Purchase
-  }catch(x){gagal('Order belum pasti sampai. '+(x.message&&x.message.length<80&&!/fetch|JSON|token/i.test(x.message)?x.message+' ':'')+'Jangan bayar lagi sekali. DM saya di Threads dengan resit anda.')}
+  }catch(x){gagal('Order belum pasti sampai. '+(x.message&&x.message.length<80&&!/fetch|JSON|token/i.test(x.message)?x.message+' ':'')+'Jangan bayar lagi sekali. WhatsApp saya dengan resit anda, tekan butang hijau "Tanya saya".')}
   finally{$('hantar').disabled=false}
 };
 </script>
@@ -296,7 +296,7 @@ document.querySelectorAll('.vid').forEach(k=>{const v=k.querySelector('video'),b
   b.onclick=()=>{v.controls=true;v.play()};v.onplay=()=>{b.hidden=true;v.controls=true;document.querySelectorAll('.vid video').forEach(x=>x!==v&&x.pause())};v.onended=()=>{b.hidden=false;v.controls=false;v.load()}});
 document.querySelectorAll('a[href="#beli"],a[href="#bayar"]').forEach(a=>a.addEventListener('click',jejakCheckout));
 // Butang WhatsApp
-if(S.whatsapp)$('wasap-bantu').href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, ebook Mudahnya Main Piano saya tak sampai atau tak boleh dibuka.');
+if(S.whatsapp)document.querySelectorAll('[data-wasap]').forEach(a=>a.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, saya perlukan bantuan pasal order ebook Mudahnya Main Piano.'));
 if(S.whatsapp){const w=$('wasap');w.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, saya nak tanya pasal ebook Mudahnya Main Piano.');w.setAttribute('aria-label','Tanya saya di WhatsApp');w.hidden=false;
   w.addEventListener('click',()=>{try{fbq('track','Contact')}catch{}try{ttq.track('Contact')}catch{}})}
 // Pop out pembeli: setiap order keluar sekali sahaja, dan tak keluar masa orang di bahagian bayar.
