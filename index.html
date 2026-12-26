@@ -238,7 +238,7 @@ footer{background:var(--navy);color:#fff;padding:28px 0 96px;font-size:14.5px}fo
 <details><summary>Boleh minta refund?</summary><p>Tak boleh. Ini produk digital, jadi tiada refund selepas pembelian. Kalau ebook tak sampai atau fail rosak, <a data-wasap target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp saya</a> dan saya hantar semula.</p></details>
 <details><summary>Salah taip email, macam mana?</summary><p><a data-wasap target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp saya</a>, bagi nama dan email yang betul.</p></details>
 </div></div></section>
-<footer><div class="w">© 2026 Amirul Asydee. Ada soalan? DM di Threads <a href="https://www.threads.com/@amirulasydee_">@amirulasydee_</a></div></footer>
+<footer><div class="w">© 2026 Amirul Asydee. Ada soalan? <a data-wasap target="_blank" rel="noopener">WhatsApp saya</a></div></footer>
 <audio id="lagu" src="bunyi/canon-chorus-2.m4a" loop preload="none"></audio>
 <button id="muzik" type="button" aria-pressed="false" aria-label="Lagu piano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="g" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <a id="wasap" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1121 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>Tanya saya</a>
@@ -296,7 +296,7 @@ document.querySelectorAll('.vid').forEach(k=>{const v=k.querySelector('video'),b
   b.onclick=()=>{v.controls=true;v.play()};v.onplay=()=>{b.hidden=true;v.controls=true;document.querySelectorAll('.vid video').forEach(x=>x!==v&&x.pause())};v.onended=()=>{b.hidden=false;v.controls=false;v.load()}});
 document.querySelectorAll('a[href="#beli"],a[href="#bayar"]').forEach(a=>a.addEventListener('click',jejakCheckout));
 // Butang WhatsApp
-if(S.whatsapp)document.querySelectorAll('[data-wasap]').forEach(a=>a.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, saya perlukan bantuan pasal order ebook Mudahnya Main Piano.'));
+if(S.whatsapp)document.querySelectorAll('[data-wasap]').forEach(a=>a.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, saya nak tanya pasal order ebook Mudahnya Main Piano.'));
 if(S.whatsapp){const w=$('wasap');w.href='https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent('Hi, saya nak tanya pasal ebook Mudahnya Main Piano.');w.setAttribute('aria-label','Tanya saya di WhatsApp');w.hidden=false;
   w.addEventListener('click',()=>{try{fbq('track','Contact')}catch{}try{ttq.track('Contact')}catch{}})}
 // Pop out pembeli: setiap order keluar sekali sahaja, dan tak keluar masa orang di bahagian bayar.
